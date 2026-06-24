@@ -1,8 +1,46 @@
-@font-face{font-family:BaseIconsStroke;src:url(/fonts/BaseIconsStroke.eot);src:url(/fonts/BaseIconsStroke.eot?#iefix) format("embedded-opentype"),url(/fonts/BaseIconsStroke.woff2) format("woff2"),url(/fonts/BaseIconsStroke.woff) format("woff"),url(/fonts/BaseIconsStroke.ttf) format("truetype"),url(/fonts/BaseIconsStroke.svg#BaseIconsStroke) format("svg");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:BaseIconsSolid;src:url(/fonts/BaseIconsSolid.eot);src:url(/fonts/BaseIconsSolid.eot?#iefix) format("embedded-opentype"),url(/fonts/BaseIconsSolid.woff2) format("woff2"),url(/fonts/BaseIconsSolid.woff) format("woff"),url(/fonts/BaseIconsSolid.ttf) format("truetype"),url(/fonts/BaseIconsSolid.svg#BaseIconsSolid) format("svg");font-weight:400;font-style:normal;font-display:block}
-[class^=bi-],[class*=" bi-"]{font-family:BaseIconsStroke!important;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.bi-stroke{font-family:BaseIconsStroke!important}
-.bi-solid{font-family:BaseIconsSolid!important}
+@font-face {
+  font-family: BaseIconsStroke;
+  src: url(/fonts/BaseIconsStroke.eot);
+  src:
+    url(/fonts/BaseIconsStroke.eot?#iefix) format("embedded-opentype"),
+    url(/fonts/BaseIconsStroke.woff2) format("woff2"),
+    url(/fonts/BaseIconsStroke.woff) format("woff"),
+    url(/fonts/BaseIconsStroke.ttf) format("truetype"),
+    url(/fonts/BaseIconsStroke.svg#BaseIconsStroke) format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: BaseIconsSolid;
+  src: url(/fonts/BaseIconsSolid.eot);
+  src:
+    url(/fonts/BaseIconsSolid.eot?#iefix) format("embedded-opentype"),
+    url(/fonts/BaseIconsSolid.woff2) format("woff2"),
+    url(/fonts/BaseIconsSolid.woff) format("woff"),
+    url(/fonts/BaseIconsSolid.ttf) format("truetype"),
+    url(/fonts/BaseIconsSolid.svg#BaseIconsSolid) format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+[class^="bi-"],
+[class*=" bi-"] {
+  font-family: BaseIconsStroke !important;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.bi-stroke {
+  font-family: BaseIconsStroke !important;
+}
+.bi-solid {
+  font-family: BaseIconsSolid !important;
+}
 
 /* Mapeamento .bi-<nome>:before{content:"<PUA>"} preenchido a partir do
    style.css original (gerado junto com a fonte BaseIcons). */
