@@ -3,6 +3,8 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
 // https://vitejs.dev/config/
+const isFiveM = existsSync(fileURLToPath(new URL("../web", import.meta.url)));
+
 export default defineConfig({
   plugins: [vue()],
   base: "./",
@@ -10,25 +12,14 @@ export default defineConfig({
     extensions: [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx", ".json", ".vue"],
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
-      "@components": fileURLToPath(
-        new URL("./src/components", import.meta.url),
-      ),
-      "@composables": fileURLToPath(
-        new URL("./src/composables", import.meta.url),
-      ),
-      "@data": fileURLToPath(new URL("./src/data", import.meta.url)),
-      "@directives": fileURLToPath(
-        new URL("./src/directives", import.meta.url),
-      ),
+      "@composables": fileURLToPath(new URL("./src/composables", import.meta.url)),
       "@icons": fileURLToPath(new URL("./src/icons", import.meta.url)),
-      "@router": fileURLToPath(new URL("./src/router", import.meta.url)),
       "@stores": fileURLToPath(new URL("./src/stores", import.meta.url)),
       "@utils": fileURLToPath(new URL("./src/utils", import.meta.url)),
-      "@views": fileURLToPath(new URL("./src/views", import.meta.url)),
     },
   },
   build: {
-    outDir: "dist",
+    outDir: isFiveM ? "../web" : "dist",
     emptyOutDir: true,
     assetsInlineLimit: 0,
     cssCodeSplit: false,

@@ -4,31 +4,23 @@ import fetchNui from "@utils/fetchNui";
 import registerTheme from "@utils/registerTheme";
 import { theme } from "@stores/theme";
 import { useNuiEvent } from "@composables/useNuiEvent";
-import { iconCategories } from "@data/icons";
 import Circle from "@icons/Circle.vue";
 
 const open = ref(false);
 const valid = ref(false);
 const options = ref([]);
 
-const validIcons = new Set(
-  Object.values(iconCategories).flatMap((category) => category.icons),
-);
-
 function resolveIcon(value) {
   if (typeof value !== "string") return;
+
   const tokens = value.trim().split(/\s+/).filter(Boolean);
-  let style;
-  let icon;
-  for (const token of tokens) {
-    if (!style && (token === "bi-stroke" || token === "bi-solid")) {
-      style = token;
-    } else if (!icon && token.startsWith("bi-")) {
-      const name = token.slice(3);
-      if (validIcons.has(name)) icon = token;
-    }
-  }
-  return icon ? (style ? `${style} ${icon}` : icon) : undefined;
+  const styles = new Set(["atm-solid", "atm-stroke", "atm-duotone"]);
+  const style = tokens.find(token => styles.has(token));
+
+  const icon = tokens.find(token => token.startsWith("atm-") && !styles.has(token));
+  if (!icon) return;
+
+  return style ? `atm ${style} ${icon}` : `atm ${icon}`;
 }
 
 useNuiEvent("visible", (payload) => {
