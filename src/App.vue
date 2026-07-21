@@ -14,7 +14,13 @@ function resolveIcon(value) {
   if (typeof value !== "string") return;
 
   const tokens = value.trim().split(/\s+/).filter(Boolean);
-  const styles = new Set(["atm-solid", "atm-stroke", "atm-duotone"]);
+  const styles = new Set([
+    "atm-solid",
+    "atm-stroke",
+    "atm-duotone",
+    "atm-twotone",
+    "atm-bulk",
+  ]);
   const style = tokens.find(token => styles.has(token));
 
   const icon = tokens.find(token => token.startsWith("atm-") && !styles.has(token));
@@ -138,7 +144,7 @@ onMounted(() => {
           <div
             v-for="(option, index) in options"
             :key="index"
-            class="relative bg-default bg-opacity-60 ring-1 rounded-md text-sm py-1.5 px-3 flex items-start gap-2 overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full text-white/80 hover:text-white group transition"
+            class="relative bg-default bg-opacity-60 ring-1 rounded-md text-sm py-1.5 px-3 cursor-pointer flex items-start gap-2 overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full text-white/80 hover:text-white group transition"
             :class="
               theme.grayscale
                 ? 'ring-black/50 before:bg-black/75 hover:text-from'
@@ -190,7 +196,10 @@ onMounted(() => {
             ></div>
             <i
               v-if="option.icon"
-              :class="['relative text-xs leading-4 opacity-75', option.icon]"
+              :class="[
+                'relative inline-flex size-4 shrink-0 items-center justify-center text-xs !leading-none opacity-75',
+                option.icon,
+              ]"
             ></i>
             <div
               class="relative leading-4 truncate"

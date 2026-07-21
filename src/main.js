@@ -1,5 +1,14 @@
 import { createApp } from "vue";
 import App from "./App.vue";
+import isBrowser from "@utils/isBrowser";
 import "./style.css";
 
-createApp(App).mount("#app");
+async function bootstrap() {
+  if (import.meta.env.DEV && isBrowser()) {
+    await import("./mock/browser.js");
+  }
+
+  createApp(App).mount("#app");
+}
+
+bootstrap();
